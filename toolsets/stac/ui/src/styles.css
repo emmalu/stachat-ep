@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+}
+body {
+  margin: 0;
+  font: 14px/1.5 system-ui, -apple-system, sans-serif;
+}
+#map {
+  height: 380px;
+}
+.caption {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.muted {
+  opacity: 0.7;
+  font-size: 12px;
+}
+.status {
+  font-size: 12px;
+}
+.status.loading::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: -1px;
+}
+.status.failed {
+  color: #dc2626;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+details label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 4px;
+}
+details input {
+  flex: 1;
+  min-width: 0;
+  font: 11px ui-monospace, monospace;
+}

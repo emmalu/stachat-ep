@@ -1,0 +1,103 @@
+image:
+  repository: ""
+  tag: ""
+
+# Names of existing docker-registry Secrets for pulling private images.
+# The default matches the secret the README's cluster setup creates.
+imagePullSecrets:
+  - ghcr-pull
+
+# One, and only one. Conversations live in the task's memory (the runtime's
+# default checkpointer is in-process), so a second replica answers a reload
+# with someone else's empty thread. A durable checkpointer is what lifts this
+# — see the runtime's [checkpointing-postgres] extra.
+replicas: 1
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+service:
+  port: 8080
+
+# The index this chat discovers toolsets behind. The in-cluster index Service
+# answers a connections map at its root; the toolset URLs in it are the public
+# ingress URLs, so the chat reaches tools over the ingress (no extra wiring).
+mcpUrl: "http://mcp-index:8000/"
+
+# The model every visitor's questions run on, and the key it is billed to.
+# There is no bring-your-own-model here: the agent is built once at startup.
+#
+# `model` is a provider:model string for LangChain's init_chat_model, and the
+# image bundles the drivers for anthropic, openai, google-genai and mistralai.
+#
+# The deploy sets `model` from the MCP_CHAT_MODEL repo variable, and naming one
+# there is what deploys this chart at all. Set here, it is the default for
+# anyone installing the chart by hand.
+#
+# The key arrives one of two ways, and never in a committed file:
+#   apiKey          — a value (the deploy passes the MCP_PROVIDER_API_KEY
+#                     secret), which this chart puts in a Secret of its own
+#   existingSecret  — the name of a Secret you manage, with the key in
+#                     `existingSecretKey`
+# The deploy refuses to run with a model and no key, rather than installing a
+# release that cannot answer.
+provider:
+  model: ""
+  apiKey: ""
+  existingSecret: ""
+  existingSecretKey: provider-api-key
+
+# What the page says about itself, and where it keeps a key. Read by the client
+# the runtime serves. The text is all optional: with no greeting the page opens
+# on what the agent is actually connected to, which is right more often than a
+# sentence written once and left.
+ui:
+  title: "MCP Toolsets"
+  tagline: ""
+  greeting: ""
+  # Questions offered as buttons on the opening screen. A deployment knows what
+  # its own toolsets can answer; the client cannot guess it.
+  examples: []
+  accent: ""
+  # Where the browser keeps a credential header a visitor types — their own key
+  # for the service behind a toolset, not the provider key. One of:
+  #   local    survives the browser closing, so a returning visitor need not
+  #            retype; right for a laptop with one owner
+  #   session  forgotten when the tab closes; right for a shared or public
+  #            machine, where the next person would otherwise find the last
+  #            one's key already filled in
+  #   none     held only for the life of the page
+  # The panel tells the visitor which of these is in force. A value outside the
+  # three stops the container rather than quietly falling back to `local`.
+  credentials: local
+  # Where the page's "sign out" control goes, e.g. /oauth2/sign_out behind
+  # oauth2-proxy. Empty shows no control: with no sign-in in front of the
+  # page, there is no session to end.
+  logoutUrl: ""
+
+ingress:
+  # Hostname for the chat UI — a dedicated name, e.g. chat.<shared-domain>.
+  # This host reaches a model the deployment pays for, so put authentication in
+  # front of it (an ingress annotation, or an authenticating proxy) unless the
+  # spend is acceptable to leave open.
+  host: ""
+  className: nginx
+  # Name of the TLS Secret covering ingress.host. Empty means plain HTTP.
+  tlsSecret: ""
+  # cert-manager ClusterIssuer that should issue tlsSecret. Empty means the
+  # Secret is created some other way.
+  clusterIssuer: letsencrypt
+  annotations:
+    # A turn is a Server-Sent Events stream that stays open for as long as the
+    # model takes, so the upstream connection outlives the default 60s idle
+    # timeout.
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    # And nothing may sit on the stream: buffering a token stream holds every
+    # token until the turn ends, which looks exactly like a hung chat.
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
