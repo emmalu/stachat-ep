@@ -50,6 +50,7 @@ dev = [
     "ruff<0.15.0,>=0.14.11",
     "mypy<2.0.0,>=1.19.1",
     "types-shapely>=2.1.0,<3.0.0",
+    "pillow>=11,<13",
 ]
 
 # What `mcp-toolset new` writes into a new toolset for each deployment target.
@@ -90,7 +91,10 @@ select = ["E4", "E7", "E9", "F"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "toolsets"]
-addopts = "--import-mode=importlib"
+# Live tests query real catalogs; run them with ./scripts/test -m live (a
+# later -m overrides this one).
+addopts = "--import-mode=importlib -m 'not live'"
+markers = ["live: queries live STAC catalogs over the network"]
 asyncio_mode = "auto"
 
 [tool.mypy]
