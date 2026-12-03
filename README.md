@@ -10,6 +10,10 @@ A third way to explore STAC metadata, next to
 [STAC Map](https://developmentseed.org/stac-map/) (map-first): start from a
 question, end with an output you keep.
 
+<!-- insert gif -->
+
+![demo](./docs/use-cases/stachat-ep.gif)
+
 **Status:** proof of concept. The host is the chat app people already use
 (Claude Desktop, ChatGPT), so there is no agent to run.
 
@@ -25,13 +29,13 @@ when there is one) through titiler-pgstac.
 
 ## Tools (`toolsets/stac`)
 
-| Tool         | What it does                                                                                        |
-| ------------ | --------------------------------------------------------------------------------------------------- |
-| `find_collections` | Looks up a dataset's catalog and id from its name. Shows nothing; Claude uses it for a named dataset. |
-| `browse_collections` | Cards of the datasets matching a topic. Selecting a card opens its description in place, without a chat message. |
-| `describe` | When and where a collection has data (dates, cadence, gaps, areas, countries), its files and its STAC record (`eox-stacinfo`). |
-| `list_items` | Items in a collection, newest first, filtered by `datetime` and `bbox`.                             |
-| `show_item`  | One item on a MapLibre map, with tile-loading status and XYZ / TileJSON / STAC links for GIS tools. |
+| Tool                 | What it does                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `find_collections`   | Looks up a dataset's catalog and id from its name. Shows nothing; Claude uses it for a named dataset.                          |
+| `browse_collections` | Cards of the datasets matching a topic. Selecting a card opens its description in place, without a chat message.               |
+| `describe`           | When and where a collection has data (dates, cadence, gaps, areas, countries), its files and its STAC record (`eox-stacinfo`). |
+| `list_items`         | Items in a collection, newest first, filtered by `datetime` and `bbox`.                                                        |
+| `show_item`          | One item on a MapLibre map, with tile-loading status and XYZ / TileJSON / STAC links for GIS tools.                            |
 
 ## Run it locally with Claude Desktop
 
