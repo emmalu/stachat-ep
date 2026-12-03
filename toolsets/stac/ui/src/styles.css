@@ -53,3 +53,175 @@ details input {
   min-width: 0;
   font: 11px ui-monospace, monospace;
 }
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+.card {
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: start;
+}
+.badge {
+  flex: none;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.description {
+  margin: 2px 0;
+  font-size: 13px;
+}
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.card-foot code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card button {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card button:disabled {
+  background: color-mix(in srgb, currentColor 25%, transparent);
+  cursor: default;
+}
+.facts {
+  padding: 10px 14px 0;
+}
+.facts h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+}
+.facts dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 12px;
+  margin: 0 0 8px;
+}
+.facts dt {
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+}
+.facts table {
+  border-collapse: collapse;
+  font-size: 12px;
+  width: 100%;
+}
+.facts caption {
+  text-align: left;
+}
+.facts th,
+.facts td {
+  text-align: left;
+  padding: 2px 8px 2px 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+.facts p {
+  margin: 0 0 6px;
+}
+.facts summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+:root {
+  --bar: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bar: #3987e5;
+  }
+}
+.year-chart {
+  margin: 4px 0;
+  overflow-x: auto;
+}
+.year-chart .bar {
+  fill: var(--bar);
+}
+.year-chart .baseline {
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+}
+.year-chart .tick {
+  fill: currentColor;
+  fill-opacity: 0.6;
+  font-size: 10px;
+}
+.year-chart figcaption {
+  font-size: 12px;
+}
+.area-map {
+  height: 260px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.title {
+  margin: 12px 14px 0;
+  font-size: 18px;
+}
+.back {
+  align-self: start;
+}
+.year-chart .pickable {
+  cursor: pointer;
+  outline: none;
+}
+.year-chart .pickable:hover .bar,
+.year-chart .pickable:focus-visible .bar {
+  fill-opacity: 0.75;
+}
+.year-chart .pickable:focus-visible rect {
+  stroke: var(--bar);
+  stroke-width: 1;
+}
+.crumbs {
+  font-size: 12px;
+}
+.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--bar);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.crumbs > * + *::before {
+  content: "›";
+  margin: 0 6px;
+  opacity: 0.6;
+  display: inline-block;
+}

@@ -5,6 +5,8 @@ description = "STAC catalogs as MCP tools: list items and show them on a map dra
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "httpx<1.0.0,>=0.28.1",
+    "pyyaml<7.0.0,>=6.0.3",
+    "shapely<3.0.0,>=2.1.2",
     "langchain-core<2.0.0,>=1.4.6",
     "mcp-toolsets-runtime",
 ]

@@ -4,6 +4,8 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { onData } from "@developmentseed/mcp-view";
 
+import { basemap, firstLabelLayer } from "./basemap";
+
 import "./styles.css";
 
 // Mirror ShowItemResult in tools.py. The host injects structuredContent.
@@ -34,24 +36,6 @@ function statusText(status: TileStatus): string {
 const MAX_LAT = 85.05;
 const clampLat = (lat: number) => Math.max(-MAX_LAT, Math.min(MAX_LAT, lat));
 
-// CARTO Positron when a key was set at build time, else OpenFreeMap (open
-// data and styles, no key). CARTO wants the key on every request under
-// basemaps.cartocdn.com: style, tiles, glyphs and sprites.
-const CARTO_KEY = import.meta.env.VITE_CARTO_API_KEY;
-
-function basemap(): Pick<maplibregl.MapOptions, "style" | "transformRequest"> {
-  if (!CARTO_KEY) return { style: "https://tiles.openfreemap.org/styles/positron" };
-  return {
-    style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-    transformRequest: (url) => {
-      if (!new URL(url).hostname.endsWith("basemaps.cartocdn.com")) return { url };
-      const withKey = new URL(url);
-      withKey.searchParams.set("key", CARTO_KEY);
-      return { url: withKey.toString() };
-    },
-  };
-}
-
 function MapView({ data }: { data: ShowItemResult }) {
   const ref = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<TileStatus>({ kind: "loading" });
@@ -76,10 +60,9 @@ function MapView({ data }: { data: ShowItemResult }) {
         ...(data.bbox ? { bounds: data.bbox as [number, number, number, number] } : {}),
       });
       // Under the first label layer, so place names stay readable.
-      const firstLabel = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
       map.addLayer(
         { id: "item", type: "raster", source: "item", paint: { "raster-opacity": 0.85 } },
-        firstLabel,
+        firstLabelLayer(map),
       );
     });
 

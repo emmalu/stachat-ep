@@ -15,20 +15,23 @@ question, end with an output you keep.
 
 ## Catalogs
 
-| id | STAC API | Raster API |
-| --- | --- | --- |
-| `veda-disasters` | `https://dev.disasters.openveda.cloud/api/stac` | `…/api/raster` |
-| `eic-staging` | `https://eic-staging.staging.earth.gov/api/stac` | `…/api/raster` |
+| id               | STAC API                                            | Raster API     |
+| ---------------- | --------------------------------------------------- | -------------- |
+| `veda-disasters` | `https://staging.disasters.openveda.cloud/api/stac` | `…/api/raster` |
+| `eic-staging`    | `https://eic-staging.staging.earth.gov/api/stac`    | `…/api/raster` |
 
 Items are drawn with each collection's own `renders` (the `dashboard` render
 when there is one) through titiler-pgstac.
 
 ## Tools (`toolsets/stac`)
 
-| Tool | What it does |
-| --- | --- |
-| `list_items` | Items in a collection, newest first, filtered by `datetime` and `bbox`. |
-| `show_item` | One item on a MapLibre map, with tile-loading status and XYZ / TileJSON / STAC links for GIS tools. |
+| Tool         | What it does                                                                                        |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| `find_collections` | Looks up a dataset's catalog and id from its name. Shows nothing; Claude uses it for a named dataset. |
+| `browse_collections` | Cards of the datasets matching a topic. Selecting a card opens its description in place, without a chat message. |
+| `describe` | When and where a collection has data (dates, cadence, gaps, areas, countries), its files and its STAC record (`eox-stacinfo`). |
+| `list_items` | Items in a collection, newest first, filtered by `datetime` and `bbox`.                             |
+| `show_item`  | One item on a MapLibre map, with tile-loading status and XYZ / TileJSON / STAC links for GIS tools. |
 
 ## Run it locally with Claude Desktop
 
@@ -54,7 +57,7 @@ absolute path to your `npx` (Claude Desktop does not load your shell's PATH):
 ```
 
 Quit Claude Desktop completely (Cmd+Q) and reopen it, then ask:
-*"Show the newest item of casagfed-carbonflux-monthgrid-v3 from eic-staging."*
+_"Show the newest item of casagfed-carbonflux-monthgrid-v3 from eic-staging."_
 
 Claude Desktop reads a view once per connection. After rebuilding a view or
 changing its CSP, restart `mcp-serve-local` **and** quit and reopen Claude

@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && VIEW=map vite build",
+    "build": "tsc --noEmit && VIEW=map vite build && VIEW=picker vite build && VIEW=describe vite build",
     "dev": "VIEW=${VIEW:-map} vite"
   },
   "dependencies": {
     "@developmentseed/mcp-view": "^0.13.1",
+    "@eox/stacinfo": "1.2.0",
     "maplibre-gl": "^5.24.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

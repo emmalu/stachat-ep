@@ -1,0 +1,24 @@
+# The STAC catalogs this toolset reads. Add one here and restart the server:
+# its collections become searchable, and the map view's CSP allows its hosts.
+#
+#   <id>:          short id the model passes as `catalog` (letters, digits, -)
+#     title:       shown to people and the model
+#     stac:        STAC API root
+#     raster:      optional titiler-pgstac raster API root. Without it the
+#                  catalog's collections can be searched and described, not drawn.
+
+veda-disasters:
+  title: VEDA Disasters (staging)
+  stac: https://staging.disasters.openveda.cloud/api/stac
+  raster: https://staging.disasters.openveda.cloud/api/raster
+
+eic-staging:
+  title: Earth Information Center (staging)
+  stac: https://eic-staging.staging.earth.gov/api/stac
+  raster: https://eic-staging.staging.earth.gov/api/raster
+
+# No raster entry: it publishes no `renders`, so its collections are searched
+# and described, not drawn.
+earth-search:
+  title: Earth Search (Element 84)
+  stac: https://earth-search.aws.element84.com/v1

@@ -49,6 +49,7 @@ dev = [
     "pytest-asyncio<2.0.0,>=1.4.0",
     "ruff<0.15.0,>=0.14.11",
     "mypy<2.0.0,>=1.19.1",
+    "types-shapely>=2.1.0,<3.0.0",
 ]
 
 # What `mcp-toolset new` writes into a new toolset for each deployment target.
